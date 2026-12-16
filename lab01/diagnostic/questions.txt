@@ -1,0 +1,3 @@
+What is an intelligent agent?
+How do sensors differ from actuators?
+What is PEAS?

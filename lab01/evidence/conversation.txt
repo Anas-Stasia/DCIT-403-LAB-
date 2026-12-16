@@ -1,0 +1,11 @@
+Campus Info Bot - local test
+
+You: Where is the department office?
+Bot: BLOCKED - GROQ_API_KEY is not set in this local environment.
+
+You: What time does it open?
+Bot: BLOCKED - GROQ_API_KEY is not set in this local environment.
+
+Setup note:
+The bot's no-key guard is working. Configure a Codespaces secret and restart the
+Codespace before running a live five-turn conversation.
