@@ -10,6 +10,8 @@ import os
 import sys
 from pathlib import Path
 
+sys.stdout.reconfigure(encoding="utf-8", errors="replace")
+
 from dotenv import load_dotenv
 from litellm import completion
 
@@ -53,7 +55,8 @@ messages = [
     {"role": "user", "content": question},
 ]
 print("1. user:", question)
-resp = completion(model=MODEL, messages=messages, tools=tool_schemas, temperature=0)
+resp = completion(model=MODEL, messages=messages, tools=tool_schemas,
+                  temperature=0, max_tokens=300)
 msg = resp.choices[0].message
 messages.append({"role": "assistant", "content": msg.content or "",
                  "tool_calls": [{"id": tc.id, "type": "function",
@@ -68,5 +71,6 @@ for tc in msg.tool_calls or []:
     messages.append({"role": "tool", "tool_call_id": tc.id, "content": json.dumps(result)})
 
 if msg.tool_calls:
-    resp = completion(model=MODEL, messages=messages, tools=tool_schemas, temperature=0)
+    resp = completion(model=MODEL, messages=messages, tools=tool_schemas,
+                      temperature=0, max_tokens=300)
 print("4. assistant:", resp.choices[0].message.content)

@@ -77,6 +77,7 @@ async def run_agent(session, tools, question, max_steps=6):
     trace = [f"Question: {question}"]
     for step in range(1, max_steps + 1):
         resp = await acompletion(model=MODEL, temperature=0, stop=["Observation:"],
+                                 tool_choice="none", max_tokens=300,
                                  messages=[{"role": "system", "content": system},
                                            {"role": "user", "content": convo}])
         reply = (resp.choices[0].message.content or "").strip()

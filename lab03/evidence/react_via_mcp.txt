@@ -1,0 +1,28 @@
+# ReAct agent via MCP   model=groq/qwen/qwen3.8-27b
+# tools from server: check_stock, search_items, list_expiring, quote_price, record_sale
+
+Question: Do we have amoxicillin 500mg?
+Thought: The user is asking about the availability of a specific medicine and strength. I will use the check_stock tool to look up "amoxicillin" with the strength "500mg".
+Action: check_stock
+Action Input: {"item": "amoxicillin", "strength": "500mg"}
+Observation: {
+  "count": 1,
+  "matches": [
+    {
+      "item": "Amoxicillin",
+      "strength": "500mg",
+      "form": "capsules (pack of 21)",
+      "quantity": 40,
+      "unit_price_ghs": 35.0,
+      "expiry_date": "2027-12-17"
+    }
+  ]
+}
+Thought: The tool returned a match for Amoxicillin 500mg. There are 40 packs in stock, the form is capsules (pack of 21), the unit price is 35.0 GHS, and the expiry date is 2027-12-17. I can now answer the user's question.
+Action: finish
+Action Input: Yes, we have Amoxicillin 500mg in stock. There are 40 packs available (capsules, pack of 21). The price is 35.0 GHS per pack, and they expire on 2027-12-17.
+[finished in 2 step(s)]
+
+FINAL ANSWER: Yes, we have Amoxicillin 500mg in stock. There are 40 packs available (capsules, pack of 21). The price is 35.0 GHS per pack, and they expire on 2027-12-17.
+
+----------------------------------------------------------------------
