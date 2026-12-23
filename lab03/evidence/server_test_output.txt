@@ -1,0 +1,126 @@
+tools: ['check_stock', 'search_items', 'list_expiring', 'quote_price', 'record_sale']
+> check_stock({"item": "amoxicillin", "strength": "500mg"})
+  {
+  "count": 1,
+  "matches": [
+    {
+      "item": "Amoxicillin",
+      "strength": "500mg",
+      "form": "capsule pack",
+      "quantity": 40,
+      "unit_price_ghs": 25.0,
+      "expiry_date": "2027-08-31"
+    }
+  ]
+}
+> check_stock({"item": "Amoxicillin", "strength": "500 mg"})
+  {
+  "count": 1,
+  "matches": [
+    {
+      "item": "Amoxicillin",
+      "strength": "500mg",
+      "form": "capsule pack",
+      "quantity": 40,
+      "unit_price_ghs": 25.0,
+      "expiry_date": "2027-08-31"
+    }
+  ]
+}
+> search_items({"query": "syrup"})
+  {
+  "count": 1,
+  "matches": [
+    {
+      "item": "Paracetamol",
+      "strength": "120mg/5ml",
+      "form": "syrup bottle",
+      "quantity": 18,
+      "unit_price_ghs": 14.0,
+      "expiry_date": "2027-01-10"
+    }
+  ]
+}
+> list_expiring({"days": 60})
+  {
+  "today": "2026-11-25",
+  "window_days": 60,
+  "count": 4,
+  "items": [
+    {
+      "item": "Amoxicillin",
+      "strength": "250mg",
+      "form": "capsule pack",
+      "quantity": 12,
+      "unit_price_ghs": 18.5,
+      "expiry_date": "2026-12-20",
+      "days_left": 25
+    },
+    {
+      "item
+> quote_price({"item": "paracetamol", "strength": "500mg", "qty": 2})
+  {
+  "quotes": [
+    {
+      "item": "Paracetamol",
+      "strength": "500mg",
+      "form": "tablet pack",
+      "qty": 2,
+      "unit_price_ghs": 6.0,
+      "total_ghs": 12.0,
+      "in_stock": 120
+    }
+  ]
+}
+> record_sale({"item": "ibuprofen", "strength": "400mg", "qty": 3})
+  {
+  "status": "ok",
+  "message": "Sale recorded: 3 x Ibuprofen 400mg = GHS 28.50. 52 left in stock.",
+  "item": "Ibuprofen",
+  "strength": "400mg",
+  "qty_sold": 3,
+  "total_ghs": 28.5,
+  "remaining": 52
+}
+> check_stock({"item": "ibuprofen"})
+  {
+  "count": 1,
+  "matches": [
+    {
+      "item": "Ibuprofen",
+      "strength": "400mg",
+      "form": "tablet pack",
+      "quantity": 52,
+      "unit_price_ghs": 9.5,
+      "expiry_date": "2027-11-30"
+    }
+  ]
+}
+> record_sale({"item": "ciprofloxacin", "strength": "500mg", "qty": 10})
+  {
+  "status": "refused",
+  "message": "Sale refused: only 4 pack(s) of Ciprofloxacin 500mg in stock, cannot sell 10.",
+  "in_stock": 4
+}
+> record_sale({"item": "ibuprofen", "strength": "400mg", "qty": -2})
+  {
+  "status": "refused",
+  "message": "Sale refused: quantity must be a positive whole number (got -2)."
+}
+> record_sale({"item": "amoxicillin", "strength": "", "qty": 1})
+  {
+  "status": "refused",
+  "message": "Sale refused: more than one product matches (Amoxicillin 500mg, Amoxicillin 250mg). Please give the exact item and strength."
+}
+> record_sale({"item": "cetirizine", "strength": "10mg", "qty": 1})
+  {
+  "status": "refused",
+  "message": "Sale refused: only 0 pack(s) of Cetirizine 10mg in stock, cannot sell 1.",
+  "in_stock": 0
+}
+> resource stock://summary
+  12 products, 1 out of stock.
+> prompt stock_question
+  Check the stock of paracetamol. Tell me how many packs we have for each strength
+
+ALL CHECKS PASSED
