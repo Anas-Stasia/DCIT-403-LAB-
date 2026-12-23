@@ -1,0 +1,127 @@
+{
+  "name": "NetLink Ghana Complaint Workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "id": "chat-trigger",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.1,
+      "position": [-720, 0]
+    },
+    {
+      "parameters": {
+        "categories": [
+          {"category": "billing", "description": "Charges, bill corrections or refunds"},
+          {"category": "network", "description": "Internet outages or slow service"},
+          {"category": "account", "description": "Account or address changes"},
+          {"category": "other", "description": "Anything else"}
+        ]
+      },
+      "id": "classify",
+      "name": "Text Classifier",
+      "type": "@n8n/n8n-nodes-langchain.textClassifier",
+      "typeVersion": 1,
+      "position": [-420, -160]
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "id": "sentiment",
+      "name": "Sentiment Analysis",
+      "type": "@n8n/n8n-nodes-langchain.sentimentAnalysis",
+      "typeVersion": 1,
+      "position": [-420, 160]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combineBy": "combineAll"
+      },
+      "id": "merge",
+      "name": "Merge",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [-120, 0]
+    },
+    {
+      "parameters": {
+        "operation": "read",
+        "fileSelector": "/workspaces/dcit403-labs-template/lab04/skills/complaint-reply/SKILL.md"
+      },
+      "id": "read-skill",
+      "name": "Read SKILL.md",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [-120, 260]
+    },
+    {
+      "parameters": {
+        "operation": "text"
+      },
+      "id": "extract-skill",
+      "name": "Extract Skill Text",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [120, 260]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('Merge').item.json.complaint }}",
+        "messages": {
+          "messageValues": [
+            {
+              "type": "SystemMessage",
+              "message": "={{ $('Extract Skill Text').item.json.data }}"
+            }
+          ]
+        }
+      },
+      "id": "draft",
+      "name": "Draft Reply",
+      "type": "@n8n/n8n-nodes-langchain.chainLlm",
+      "typeVersion": 1.4,
+      "position": [360, 0]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {"node": "Text Classifier", "type": "main", "index": 0},
+          {"node": "Sentiment Analysis", "type": "main", "index": 0}
+        ]
+      ]
+    },
+    "Text Classifier": {
+      "main": [[{"node": "Merge", "type": "main", "index": 0}]]
+    },
+    "Sentiment Analysis": {
+      "main": [[{"node": "Merge", "type": "main", "index": 1}]]
+    },
+    "Merge": {
+      "main": [[{"node": "Draft Reply", "type": "main", "index": 0}]]
+    },
+    "Read SKILL.md": {
+      "main": [[{"node": "Extract Skill Text", "type": "main", "index": 0}]]
+    },
+    "Extract Skill Text": {
+      "main": [[{"node": "Draft Reply", "type": "main", "index": 0}]]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "f3d6444f-e75f-4c57-a7cc-1977782a2229",
+  "meta": {
+    "templateCredsSetupCompleted": false
+  },
+  "tags": []
+}
