@@ -1,0 +1,10 @@
+Question: Reply with the single word hello.
+
+--- Step 1 ---
+Thought: The user wants me to reply with the single word "hello". I will use the finish tool to provide this final answer.
+Action: finish
+Action Input: hello
+
+Final answer: hello
+
+Total tokens: 192
