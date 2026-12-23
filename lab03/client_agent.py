@@ -60,7 +60,7 @@ QUESTIONS = [
 
 def out(line: str = "") -> None:
     print(line)
-    with open(TRANSCRIPT, "a") as f:
+    with open(TRANSCRIPT, "a", encoding="utf-8") as f:
         f.write(line + "\n")
 
 
@@ -118,7 +118,7 @@ async def run_question(session, schemas, tool_names, qid, question):
     for step in range(1, MAX_STEPS + 1):
         await asyncio.sleep(7)
         resp = await acompletion(model=MODEL, messages=messages, tools=schemas,
-                                 tool_choice="auto", temperature=0, max_tokens=300)
+                                 tool_choice="auto", temperature=0, max_tokens=1500)
         msg = resp.choices[0].message
         calls = msg.tool_calls or []
         # Rebuild the assistant message by hand: only the fields the API

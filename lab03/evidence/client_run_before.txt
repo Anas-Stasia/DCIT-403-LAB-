@@ -1,0 +1,273 @@
+# run 2026-12-23T10:28:50  model=groq/qwen/qwen3.8-27b
+# tools discovered from MCP server: check_stock, search_items, list_expiring, quote_price, record_sale
+
+=== Q1: Do we have amoxicillin 500mg?
+[step 1] tool_call: check_stock({"item": "amoxicillin", "strength": "500mg"})
+[step 1] tool result: {
+  "count": 1,
+  "matches": [
+    {
+      "item": "Amoxicillin",
+      "strength": "500mg",
+      "form": "capsules (pack of 21)",
+      "quantity": 40,
+      "unit_price_ghs": 35.0,
+      "expiry_date": "2027-12-17"
+    }
+  ]
+}
+[step 2] assistant: Yes — Amoxicillin 500mg (capsules, pack of 21) is in stock: **40 packs** at **GHS 35.00** each, expiring **17 Dec 2027**.
+
+=== Q2: Which items expire within 60 days?
+[step 1] tool_call: list_expiring({"days": 60})
+[step 1] tool result: {
+  "today": "2026-12-23",
+  "window_days": 60,
+  "count": 9,
+  "items": [
+    {
+      "item": "Hydrocortisone",
+      "strength": "1%",
+      "form": "cream (15g)",
+      "quantity": 22,
+      "unit_price_ghs": 14.0,
+      "expiry_date": "2026-11-17",
+      "days_left": -36
+    },
+    {
+      "item": "Ciprofloxacin",
+      "strength": "500mg",
+      "form": "tablets (pack of 10)",
+      "quantity
+[step 2] assistant: Here are the 9 items expiring within 60 days (as of 23 Dec 2026), soonest first:
+
+| Item | Strength | Form | Qty | Price (GHS) | Expiry | Days left |
+|---|---|---|---|---|---|---|
+| Hydrocortisone | 1% | cream (15g) | 22 packs | 14.00 | 17 Nov 2026 | **expired 36 days ago** |
+| Ciprofloxacin | 500mg | tablets (pack of 10) | 25 packs | 24.00 | 27 Nov 2026 | **expired 26 days ago** |
+| Paracetamol | 120mg/5ml | syrup (100ml) | 30 packs | 15.00 | 7 Dec 2026 | **expired 16 days ago** |
+| Oral Rehydration Salts | 20.5g | sachet | 200 packs | 2.50 | 12 Dec 2026 | **expired 11 days ago** |
+| Amoxicillin | 250mg | capsules (pack of 21) | 12 packs |
+
+=== Q3: What do 2 packs of paracetamol 500mg cost?
+[step 1] tool_call: quote_price({"item": "paracetamol", "qty": 2, "strength": "500mg"})
+[step 1] tool result: {
+  "quotes": [
+    {
+      "item": "Paracetamol",
+      "strength": "500mg",
+      "form": "tablets (pack of 24)",
+      "qty": 2,
+      "unit_price_ghs": 8.0,
+      "total_ghs": 16.0,
+      "in_stock": 150
+    }
+  ]
+}
+[step 2] assistant: 2 packs of Paracetamol 500mg (tablets, pack of 24) cost **GHS 16.00** (GHS 8.00 each).
+
+=== Q4: Do we stock any syrups?
+[step 1] tool_call: search_items({"query": "syrup"})
+[step 1] tool result: {
+  "count": 1,
+  "matches": [
+    {
+      "item": "Paracetamol",
+      "strength": "120mg/5ml",
+      "form": "syrup (100ml)",
+      "quantity": 30,
+      "unit_price_ghs": 15.0,
+      "expiry_date": "2026-12-07"
+    }
+  ]
+}
+[step 2] assistant: Yes — we stock one syrup:
+
+- **Paracetamol 120mg/5ml** (syrup, 100ml) — 30 packs in stock, GHS 15.00 each, expires 2026-12-07.
+
+=== Q5: Record a sale of 3 packs of ibuprofen 400mg.
+[step 1] tool_call: record_sale({"item": "ibuprofen", "qty": 3, "strength": "400mg"})
+[step 1] tool result: {
+  "status": "ok",
+  "message": "Sale recorded: 3 x Ibuprofen 400mg = GHS 36.00. 57 left in stock.",
+  "item": "Ibuprofen",
+  "strength": "400mg",
+  "qty_sold": 3,
+  "total_ghs": 36.0,
+  "remaining": 57
+}
+[step 2] assistant: Sale recorded: 3 packs of Ibuprofen 400mg for GHS 36.00. 57 packs left in stock.
+
+=== Q6: Record a sale of 1 pack of amlodipine 10mg.
+[step 1] tool_call: record_sale({"item": "amlodipine", "qty": 1, "strength": "10mg"})
+[step 1] tool result: {
+  "status": "refused",
+  "message": "Sale refused: only 0 pack(s) of Amlodipine 10mg in stock, cannot sell 1.",
+  "in_stock": 0
+}
+[step 2] assistant: The sale was refused: there are 0 packs of Amlodipine 10mg in stock, so 1 pack cannot be sold.
+# run 2026-12-23T10:42:38  model=groq/qwen/qwen3.8-27b
+# tools discovered from MCP server: check_stock, search_items, list_expiring, quote_price, record_sale
+
+=== Q1: Do we have amoxicillin 500mg?
+[step 1] tool_call: check_stock({"item": "amoxicillin", "strength": "500mg"})
+[step 1] tool result: {
+  "count": 1,
+  "matches": [
+    {
+      "item": "Amoxicillin",
+      "strength": "500mg",
+      "form": "capsules (pack of 21)",
+      "quantity": 40,
+      "unit_price_ghs": 35.0,
+      "expiry_date": "2027-12-17"
+    }
+  ]
+}
+[step 2] assistant: Yes — Amoxicillin 500mg (capsules, pack of 21) is in stock: **40 packs** at **GHS 35.00** each, expiring **17 Dec 2027**.
+
+=== Q2: Which items expire within 60 days?
+[step 1] tool_call: list_expiring({"days": 60})
+[step 1] tool result: {
+  "today": "2026-12-23",
+  "window_days": 60,
+  "count": 9,
+  "items": [
+    {
+      "item": "Hydrocortisone",
+      "strength": "1%",
+      "form": "cream (15g)",
+      "quantity": 22,
+      "unit_price_ghs": 14.0,
+      "expiry_date": "2026-11-17",
+      "days_left": -36
+    },
+    {
+      "item": "Ciprofloxacin",
+      "strength": "500mg",
+      "form": "tablets (pack of 10)",
+      "quantity
+[step 2] assistant: Here are the 9 items expiring within 60 days (as of 23 Dec 2026), soonest first:
+
+| Item | Strength | Form | Qty | Price (GHS) | Expiry | Days left |
+|---|---|---|---|---|---|---|
+| Hydrocortisone | 1% | cream (15g) | 22 packs | 14.00 | 17 Nov 2026 | **expired 36 days ago** |
+| Ciprofloxacin | 500mg | tablets (pack of 10) | 25 packs | 24.00 | 27 Nov 2026 | **expired 26 days ago** |
+| Paracetamol | 120mg/5ml | syrup (100ml) | 30 packs | 15.00 | 7 Dec 2026 | **expired 16 days ago** |
+| Oral Rehydration Salts | 20.5g | sachet | 200 packs | 2.50 | 12 Dec 2026 | **expired 11 days ago** |
+| Amoxicillin | 250mg | capsules (pack of 21) | 12 packs |
+
+=== Q3: What do 2 packs of paracetamol 500mg cost?
+[step 1] tool_call: quote_price({"item": "paracetamol", "qty": 2, "strength": "500mg"})
+[step 1] tool result: {
+  "quotes": [
+    {
+      "item": "Paracetamol",
+      "strength": "500mg",
+      "form": "tablets (pack of 24)",
+      "qty": 2,
+      "unit_price_ghs": 8.0,
+      "total_ghs": 16.0,
+      "in_stock": 150
+    }
+  ]
+}
+[step 2] assistant: 2 packs of Paracetamol 500mg (tablets, pack of 24) cost **GHS 16.00** (GHS 8.00 each).
+
+=== Q4: Do we stock any syrups?
+[step 1] tool_call: search_items({"query": "syrup"})
+[step 1] tool result: {
+  "count": 1,
+  "matches": [
+    {
+      "item": "Paracetamol",
+      "strength": "120mg/5ml",
+      "form": "syrup (100ml)",
+      "quantity": 30,
+      "unit_price_ghs": 15.0,
+      "expiry_date": "2026-12-07"
+    }
+  ]
+}
+[step 2] assistant: Yes — we stock one syrup:
+
+- **Paracetamol 120mg/5ml** (syrup, 100ml) — 30 packs in stock, GHS 15.00 each, expires 2026-12-07.
+
+=== Q5: Record a sale of 3 packs of ibuprofen 400mg.
+[step 1] tool_call: record_sale({"item": "ibuprofen", "qty": 3, "strength": "400mg"})
+[step 1] tool result: {
+  "status": "ok",
+  "message": "Sale recorded: 3 x Ibuprofen 400mg = GHS 36.00. 57 left in stock.",
+  "item": "Ibuprofen",
+  "strength": "400mg",
+  "qty_sold": 3,
+  "total_ghs": 36.0,
+  "remaining": 57
+}
+[step 2] assistant: Sale recorded: 3 packs of Ibuprofen 400mg for GHS 36.00. 57 packs left in stock.
+
+=== Q6: Record a sale of 1 pack of amlodipine 10mg.
+[step 1] tool_call: record_sale({"item": "amlodipine", "qty": 1, "strength": "10mg"})
+[step 1] tool result: {
+  "status": "refused",
+  "message": "Sale refused: only 0 pack(s) of Amlodipine 10mg in stock, cannot sell 1.",
+  "in_stock": 0
+}
+[step 2] assistant: The sale was refused: there are 0 packs of Amlodipine 10mg in stock, so 1 pack cannot be sold.
+# run 2026-12-23T10:58:48  model=groq/qwen/qwen3.8-27b
+# tools discovered from MCP server: check_stock, search_items, list_expiring, quote_price, record_sale
+
+=== Q1: Which items expire within 60 days?
+[step 1] tool_call: list_expiring({"days": 60})
+[step 1] tool result: {
+  "today": "2026-12-23",
+  "window_days": 60,
+  "count": 9,
+  "items": [
+    {
+      "item": "Hydrocortisone",
+      "strength": "1%",
+      "form": "cream (15g)",
+      "quantity": 22,
+      "unit_price_ghs": 14.0,
+      "expiry_date": "2026-11-17",
+      "days_left": -36
+    },
+    {
+      "item": "Ciprofloxacin",
+      "strength": "500mg",
+      "form": "tablets (pack of 10)",
+      "quantity
+[step 2] assistant: Here are the 9 items expiring within 60 days (as of 23 Dec 2026), soonest first:
+
+| Item | Strength | Form | Qty | Price (GHS) | Expiry | Days left |
+|---|---|---|---|---|---|---|
+| Hydrocortisone | 1% | cream (15g) | 22 packs | 14.00 | 17 Nov 2026 | **expired 36 days ago** |
+| Ciprofloxacin | 500mg | tablets (pack of 10) | 25 packs | 24.00 | 27 Nov 2026 | **expired 26 days ago** |
+| Paracetamol | 120mg/5ml | syrup (100ml) | 30 packs | 15.00 | 7 Dec 2026 | **expired 16 days ago** |
+| Oral Rehydration Salts | 20.5g | sachet | 200 packs | 2.50 | 12 Dec 2026 | **expired 11 days ago** |
+| Amoxicillin | 250mg | capsules (pack of 21) | 12 packs |
+# run 2026-12-23T11:02:20  model=groq/qwen/qwen3.8-27b
+# tools discovered from MCP server: check_stock, search_items, list_expiring, quote_price, record_sale
+
+=== Q1: Which items expire within 60 days?
+[step 1] tool_call: list_expiring({"days": 60})
+[step 1] tool result: {
+  "today": "2026-12-23",
+  "window_days": 60,
+  "count": 9,
+  "items": [
+    {
+      "item": "Hydrocortisone",
+      "strength": "1%",
+      "form": "cream (15g)",
+      "quantity": 22,
+      "unit_price_ghs": 14.0,
+      "expiry_date": "2026-11-17",
+      "days_left": -36
+    },
+    {
+      "item": "Ciprofloxacin",
+      "strength": "500mg",
+      "form": "tablets (pack of 10)",
+      "quantity
