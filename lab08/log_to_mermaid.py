@@ -67,6 +67,7 @@ def main() -> None:
         label = f"{perf}: {short(m.get('content', ''), args.max_label)}"
         out.append(f"    {safe_id(m.get('sender'))}{arrow}{safe_id(m.get('receiver'))}: {label}")
     out.append("```")
+    sys.stdout.reconfigure(encoding="utf-8")
     print("\n".join(out))
 
 
