@@ -1,0 +1,15 @@
+[
+  {
+    "name": "CampusInfoAgent",
+    "description": "Answers department questions from fictional facts.",
+    "skills": [
+      {
+        "name": "answer-campus-question",
+        "description": "Retrieve a factual answer or redirect unsupported requests.",
+        "inputs": ["question", "conversation_history"],
+        "outputs": ["answer", "source", "handoff_needed"]
+      }
+    ],
+    "endpoint": "in-process"
+  }
+]

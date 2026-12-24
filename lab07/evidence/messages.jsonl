@@ -1,0 +1,6 @@
+{"timestamp": "2026-12-24T11:49:47+00:00", "sender": "orchestrator", "receiver": "venue_agent", "performative": "request", "content": {"headcount": 80, "budget": 1000, "constraint": ""}, "conversation_id": "dinner-001"}
+{"timestamp": "2026-12-24T11:49:47+00:00", "sender": "venue_agent", "receiver": "orchestrator", "performative": "refuse", "content": {"reason": "No venue fits the capacity and budget."}, "conversation_id": "dinner-001"}
+{"timestamp": "2026-12-24T11:49:47+00:00", "sender": "orchestrator", "receiver": "venue_agent", "performative": "request", "content": {"action": "re-plan", "new_budget": 1100, "constraint": "budget relaxed by 10%"}, "conversation_id": "dinner-001"}
+{"timestamp": "2026-12-24T11:49:47+00:00", "sender": "orchestrator", "receiver": "venue_agent", "performative": "request", "content": {"headcount": 80, "budget": 1100, "constraint": ""}, "conversation_id": "dinner-001"}
+{"timestamp": "2026-12-24T11:49:47+00:00", "sender": "venue_agent", "receiver": "orchestrator", "performative": "refuse", "content": {"reason": "No venue fits the capacity and budget."}, "conversation_id": "dinner-001"}
+{"timestamp": "2026-12-24T11:49:47+00:00", "sender": "orchestrator", "receiver": "venue_agent", "performative": "request", "content": {"action": "re-plan", "new_budget": 1210, "constraint": "budget relaxed by 10%"}, "conversation_id": "dinner-001"}

@@ -1,0 +1,41 @@
+[
+  {
+    "name": "DinnerOrchestrator",
+    "description": "Coordinates venue and catering workers for a department dinner.",
+    "skills": [
+      {
+        "name": "plan-dinner",
+        "description": "Choose venue and catering workers and combine their proposals.",
+        "inputs": ["headcount", "budget"],
+        "outputs": ["venue", "catering", "total_cost"]
+      }
+    ],
+    "endpoint": "in-process"
+  },
+  {
+    "name": "VenueAgent",
+    "description": "Finds a venue that fits the headcount and budget.",
+    "skills": [
+      {
+        "name": "find-venue",
+        "description": "Propose a venue or refuse when none fits.",
+        "inputs": ["headcount", "budget"],
+        "outputs": ["venue", "constraints", "remaining_budget"]
+      }
+    ],
+    "endpoint": "in-process"
+  },
+  {
+    "name": "CateringAgent",
+    "description": "Proposes a catering package using venue constraints.",
+    "skills": [
+      {
+        "name": "propose-catering",
+        "description": "Choose a package within the remaining budget.",
+        "inputs": ["venue", "headcount", "remaining_budget"],
+        "outputs": ["caterer", "package", "total_cost"]
+      }
+    ],
+    "endpoint": "in-process"
+  }
+]
