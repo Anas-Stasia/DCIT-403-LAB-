@@ -106,7 +106,8 @@ def run(question: str, history: list | None = None) -> dict:
     answer = None
 
     for _ in range(MAX_STEPS):
-        resp = completion(model=MODEL, messages=messages, tools=TOOL_SCHEMAS, temperature=0)
+        resp = completion(model=MODEL, messages=messages, tools=TOOL_SCHEMAS,
+                          temperature=0, max_tokens=300)
         if getattr(resp, "usage", None):
             tokens["prompt"] += resp.usage.prompt_tokens or 0
             tokens["completion"] += resp.usage.completion_tokens or 0
