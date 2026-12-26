@@ -1,0 +1,5 @@
+Registration handoff approval
+intended action: register student for DCIT 403
+approval: pause
+decision: reject
+result: explain that the agent cannot register and point to department office

@@ -1,0 +1,8 @@
+Large refund approved - KM1042
+find_order: found
+check_policy: eligible
+compute_amount: GHS 1020.00
+approval: approve
+payment attempt 1: timeout
+payment attempt 2: ok
+status: paid

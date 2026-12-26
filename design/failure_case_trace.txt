@@ -1,0 +1,5 @@
+Fact lookup timeout
+attempt 1: timeout
+attempt 2: timeout
+fallback: safe refusal
+message: I don't have that information. Please contact the department office.

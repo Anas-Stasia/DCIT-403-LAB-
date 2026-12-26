@@ -1,0 +1,7 @@
+Large refund rejected - KM1042
+find_order: found
+check_policy: eligible
+compute_amount: GHS 1020.00
+approval: reject
+approval rejected
+status: rejected

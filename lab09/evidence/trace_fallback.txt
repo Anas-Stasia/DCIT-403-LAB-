@@ -1,0 +1,9 @@
+Forced payment failure - KM1001
+find_order: found
+check_policy: eligible
+compute_amount: GHS 205.00
+payment attempt 1: timeout
+payment attempt 2: timeout
+payment attempt 3: timeout
+fallback: manual refund MR-KM1001
+status: manual

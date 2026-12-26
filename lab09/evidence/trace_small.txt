@@ -1,0 +1,6 @@
+Small refund - KM1001
+find_order: found
+check_policy: eligible
+compute_amount: GHS 205.00
+payment attempt 1: ok
+status: paid
