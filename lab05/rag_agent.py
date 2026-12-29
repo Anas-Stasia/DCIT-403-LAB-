@@ -32,7 +32,7 @@ def load_memory() -> dict:
     ).get("fictional-user", {})
 
 
-def retrieve(question: str, k: int = 3) -> list[dict]:
+def retrieve(question: str, k: int = 5) -> list[dict]:
     result = collection().query(query_texts=[question], n_results=k)
     return [
         {"text": text, "source": source["source"], "distance": distance}
@@ -60,7 +60,7 @@ def rewrite_question(history: list[dict], question: str) -> str:
         model=MODEL,
         messages=messages,
         temperature=0,
-        max_tokens=100,
+        max_tokens=1000,
         tool_choice="none",
     )
     rewritten = response.choices[0].message.content.strip()
@@ -84,7 +84,7 @@ def rewrite_question(history: list[dict], question: str) -> str:
     return question
 
 
-def answer(question: str, history: list[dict] | None = None, k: int = 3) -> dict:
+def answer(question: str, history: list[dict] | None = None, k: int = 5) -> dict:
     history = history or []
     standalone = rewrite_question(history, question)
     chunks = retrieve(standalone, k)
@@ -109,7 +109,7 @@ def answer(question: str, history: list[dict] | None = None, k: int = 3) -> dict
             {"role": "user", "content": user},
         ],
         temperature=0,
-        max_tokens=300,
+        max_tokens=1000,
     )
     answer_text = response.choices[0].message.content.strip()
     answer_text = answer_text.replace("【", "[").replace("】", "]")
